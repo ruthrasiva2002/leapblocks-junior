@@ -1,0 +1,270 @@
+
+> frontend@1.0.0 lint
+> eslint .
+
+
+C:\Users\ruthr\LeapBlocks\frontend\src\App.jsx
+   162:36   error    Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  160 |     // --- HINT SYSTEM ---
+  161 |     const [hint, setHint] = useState(null);
+> 162 |     const lastInteraction = useRef(Date.now());
+      |                                    ^^^^^^^^^^ Cannot call impure function
+  163 |
+  164 |     useEffect(() => {
+  165 |         const interval = setInterval(() => {                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           react-hooks/purity
+   191:33   error    Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  189 |     const addSprite = (type = "bear") => {
+  190 |         saveCurrentWorkspace();
+> 191 |         const newId = `sprite_${Date.now()}`;
+      |                                 ^^^^^^^^^^ Cannot call impure function
+  192 |         // ... (Creation logic remains similar, or move to Hook eventually)
+  193 |         const newSprite = {
+  194 |             id: newId,                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                react-hooks/purity
+   247:17   error    Error: Cannot access variable before it is declared
+
+`handleSpriteSelect` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  245 |             const sprite = sprites.find(s => s.id.includes(spriteName.toLowerCase()) || s.type === spriteName.toLowerCase());
+  246 |             if (sprite) {
+> 247 |                 handleSpriteSelect(sprite.id);
+      |                 ^^^^^^^^^^^^^^^^^^ `handleSpriteSelect` accessed before it is declared
+  248 |             }
+  249 |         };
+  250 |
+
+  327 |
+  328 |     // Handle Sprite Selection (Save Old -> Set New)
+> 329 |     const handleSpriteSelect = (newId) => {
+      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 330 |         if (newId === activeSpriteId) return;
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 331 |         saveCurrentWorkspace();
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 332 |         setActiveSpriteId(newId);
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 333 |     };
+      | ^^^^^^^ `handleSpriteSelect` is declared here
+  334 |
+  335 |     // Handle Scene Selection (Save Old Sprite -> Switch Scene -> Load New Scene's 1st Sprite)
+  336 |     const handleSceneSelect = (newSceneId) => {  react-hooks/immutability
+   265:8    warning  React Hook useEffect has a missing dependency: 'handleSpriteSelect'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                react-hooks/exhaustive-deps
+   364:8    warning  React Hook useEffect has a missing dependency: 'sprites'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           react-hooks/exhaustive-deps
+   537:22   error    'e' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        no-unused-vars
+   701:35   error    'setSprites' is not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          no-undef
+   867:29   error    Error: This value cannot be modified
+
+Modifying a value returned from 'useState()', which should not be modified directly. Use the setter function to update instead.
+
+  865 |                     onPick={(dir) => {
+  866 |                         if (activeBlock) {
+> 867 |                             activeBlock.direction = dir;
+      |                             ^^^^^^^^^^^ `activeBlock` cannot be modified
+  868 |                             // Preview Immediately
+  869 |                             if (window.moveRelative) window.moveRelative(dir);
+  870 |                         }                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react-hooks/immutability
+   907:101  error    'connectedDevice' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          no-unused-vars
+  1099:13   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  1097 |     useEffect(() => {
+  1098 |         if (status === "disconnected") {
+> 1099 |             setScanning(true);
+       |             ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  1100 |             // Simulate scan
+  1101 |             setTimeout(() => {
+  1102 |                 setDevices([                                                                                                                                                                                                                                                                  react-hooks/set-state-in-effect
+
+C:\Users\ruthr\LeapBlocks\frontend\src\components\BlockPaletteButton.jsx
+  39:11  error  'triggerPreview' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u  no-unused-vars
+
+C:\Users\ruthr\LeapBlocks\frontend\src\components\RightPanel.jsx
+  22:5   error  'onUndo' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    no-unused-vars
+  23:5   error  'onRedo' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    no-unused-vars
+  39:11  error  'controlBarStyle' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       no-unused-vars
+  92:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+  90 |             {/* CONTROL BAR (Floating) */}
+  91 |             <div className="control-bar">
+> 92 |                 <ControlLink onClick={onGreenFlag} icon={<Play fill="white" stroke="none" />} size="24px" className="green-flag" />
+     |                  ^^^^^^^^^^^ This component is created during render
+  93 |                 <ControlLink onClick={onStop} icon={<Square fill="#FF4C4C" stroke="none" />} size="24px" />
+  94 |                 <div style={{ width: 1, height: 24, background: '#ddd' }}></div>
+  95 |                 <ControlLink onClick={onZoomReset} icon={<RotateCcw size={20} strokeWidth={2.5} />} size="24px" />
+
+  47 |     };
+  48 |
+> 49 |     const ControlLink = ({ onClick, icon, color = "black", size = "30px", className = "" }) => (
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 50 |         <button className={`control-btn ${className}`} onClick={onClick} style={{ fontSize: size, color }}>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 51 |             {icon}
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 52 |         </button>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 53 |     );
+     | ^^^^^^ The component is created during render here
+  54 |
+  55 |     return (
+  56 |         <div style={{ width: "40%", height: "100%", display: "flex", flexDirection: "column", borderLeft: "1px solid #ddd", overflow: "hidden", position: "relative" }}>                                                                                      react-hooks/static-components
+  93:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+  91 |             <div className="control-bar">
+  92 |                 <ControlLink onClick={onGreenFlag} icon={<Play fill="white" stroke="none" />} size="24px" className="green-flag" />
+> 93 |                 <ControlLink onClick={onStop} icon={<Square fill="#FF4C4C" stroke="none" />} size="24px" />
+     |                  ^^^^^^^^^^^ This component is created during render
+  94 |                 <div style={{ width: 1, height: 24, background: '#ddd' }}></div>
+  95 |                 <ControlLink onClick={onZoomReset} icon={<RotateCcw size={20} strokeWidth={2.5} />} size="24px" />
+  96 |                 <ControlLink onClick={onZoomIn} icon={<ZoomIn size={20} strokeWidth={2.5} />} size="24px" />
+
+  47 |     };
+  48 |
+> 49 |     const ControlLink = ({ onClick, icon, color = "black", size = "30px", className = "" }) => (
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 50 |         <button className={`control-btn ${className}`} onClick={onClick} style={{ fontSize: size, color }}>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 51 |             {icon}
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 52 |         </button>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 53 |     );
+     | ^^^^^^ The component is created during render here
+  54 |
+  55 |     return (
+  56 |         <div style={{ width: "40%", height: "100%", display: "flex", flexDirection: "column", borderLeft: "1px solid #ddd", overflow: "hidden", position: "relative" }}>                    react-hooks/static-components
+  95:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+  93 |                 <ControlLink onClick={onStop} icon={<Square fill="#FF4C4C" stroke="none" />} size="24px" />
+  94 |                 <div style={{ width: 1, height: 24, background: '#ddd' }}></div>
+> 95 |                 <ControlLink onClick={onZoomReset} icon={<RotateCcw size={20} strokeWidth={2.5} />} size="24px" />
+     |                  ^^^^^^^^^^^ This component is created during render
+  96 |                 <ControlLink onClick={onZoomIn} icon={<ZoomIn size={20} strokeWidth={2.5} />} size="24px" />
+  97 |                 <ControlLink onClick={onZoomOut} icon={<ZoomOut size={20} strokeWidth={2.5} />} size="24px" />
+  98 |                 <div style={{ width: 1, height: 24, background: '#ddd' }}></div>
+
+  47 |     };
+  48 |
+> 49 |     const ControlLink = ({ onClick, icon, color = "black", size = "30px", className = "" }) => (
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 50 |         <button className={`control-btn ${className}`} onClick={onClick} style={{ fontSize: size, color }}>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 51 |             {icon}
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 52 |         </button>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 53 |     );
+     | ^^^^^^ The component is created during render here
+  54 |
+  55 |     return (
+  56 |         <div style={{ width: "40%", height: "100%", display: "flex", flexDirection: "column", borderLeft: "1px solid #ddd", overflow: "hidden", position: "relative" }}>  react-hooks/static-components
+  96:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+  94 |                 <div style={{ width: 1, height: 24, background: '#ddd' }}></div>
+  95 |                 <ControlLink onClick={onZoomReset} icon={<RotateCcw size={20} strokeWidth={2.5} />} size="24px" />
+> 96 |                 <ControlLink onClick={onZoomIn} icon={<ZoomIn size={20} strokeWidth={2.5} />} size="24px" />
+     |                  ^^^^^^^^^^^ This component is created during render
+  97 |                 <ControlLink onClick={onZoomOut} icon={<ZoomOut size={20} strokeWidth={2.5} />} size="24px" />
+  98 |                 <div style={{ width: 1, height: 24, background: '#ddd' }}></div>
+  99 |                 <ControlLink icon={<Maximize size={20} strokeWidth={2.5} />} size="24px" />
+
+  47 |     };
+  48 |
+> 49 |     const ControlLink = ({ onClick, icon, color = "black", size = "30px", className = "" }) => (
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 50 |         <button className={`control-btn ${className}`} onClick={onClick} style={{ fontSize: size, color }}>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 51 |             {icon}
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 52 |         </button>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 53 |     );
+     | ^^^^^^ The component is created during render here
+  54 |
+  55 |     return (
+  56 |         <div style={{ width: "40%", height: "100%", display: "flex", flexDirection: "column", borderLeft: "1px solid #ddd", overflow: "hidden", position: "relative" }}>                  react-hooks/static-components
+  97:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+   95 |                 <ControlLink onClick={onZoomReset} icon={<RotateCcw size={20} strokeWidth={2.5} />} size="24px" />
+   96 |                 <ControlLink onClick={onZoomIn} icon={<ZoomIn size={20} strokeWidth={2.5} />} size="24px" />
+>  97 |                 <ControlLink onClick={onZoomOut} icon={<ZoomOut size={20} strokeWidth={2.5} />} size="24px" />
+      |                  ^^^^^^^^^^^ This component is created during render
+   98 |                 <div style={{ width: 1, height: 24, background: '#ddd' }}></div>
+   99 |                 <ControlLink icon={<Maximize size={20} strokeWidth={2.5} />} size="24px" />
+  100 |             </div>
+
+  47 |     };
+  48 |
+> 49 |     const ControlLink = ({ onClick, icon, color = "black", size = "30px", className = "" }) => (
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 50 |         <button className={`control-btn ${className}`} onClick={onClick} style={{ fontSize: size, color }}>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 51 |             {icon}
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 52 |         </button>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 53 |     );
+     | ^^^^^^ The component is created during render here
+  54 |
+  55 |     return (
+  56 |         <div style={{ width: "40%", height: "100%", display: "flex", flexDirection: "column", borderLeft: "1px solid #ddd", overflow: "hidden", position: "relative" }}>                                                                         react-hooks/static-components
+  99:18  error  Error: Cannot create components during render
+
+Components created during render will reset their state each time they are created. Declare components outside of render.
+
+   97 |                 <ControlLink onClick={onZoomOut} icon={<ZoomOut size={20} strokeWidth={2.5} />} size="24px" />
+   98 |                 <div style={{ width: 1, height: 24, background: '#ddd' }}></div>
+>  99 |                 <ControlLink icon={<Maximize size={20} strokeWidth={2.5} />} size="24px" />
+      |                  ^^^^^^^^^^^ This component is created during render
+  100 |             </div>
+  101 |
+  102 |         </div>
+
+  47 |     };
+  48 |
+> 49 |     const ControlLink = ({ onClick, icon, color = "black", size = "30px", className = "" }) => (
+     |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 50 |         <button className={`control-btn ${className}`} onClick={onClick} style={{ fontSize: size, color }}>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 51 |             {icon}
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 52 |         </button>
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 53 |     );
+     | ^^^^^^ The component is created during render here
+  54 |
+  55 |     return (
+  56 |         <div style={{ width: "40%", height: "100%", display: "flex", flexDirection: "column", borderLeft: "1px solid #ddd", overflow: "hidden", position: "relative" }}>                                                                                                                                                                                                                                                                                          react-hooks/static-components
+
+C:\Users\ruthr\LeapBlocks\frontend\src\engine\Interpreter.js
+  35:28  error  'spriteId' is assigned a value but never used   no-unused-vars
+  72:34  error  Promise executor functions should not be async  no-async-promise-executor
+
+C:\Users\ruthr\LeapBlocks\frontend\src\main.jsx
+  13:37  error  'error' is defined but never used  no-unused-vars
+
+C:\Users\ruthr\LeapBlocks\frontend\src\sprites\Teddy.jsx
+   11:22  error    'setPenColor' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                          no-unused-vars
+  136:8   warning  React Hook useEffect has missing dependencies: 'performMove', 'performMoveY', and 'updateStore'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+
+✖ 25 problems (22 errors, 3 warnings)
+

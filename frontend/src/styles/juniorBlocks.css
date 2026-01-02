@@ -1,0 +1,70 @@
+/* Rounded blue block body */
+.blocklySvg .blocklyBlockBackground {
+    rx: 18 !important;
+    ry: 18 !important;
+    fill: #5FA8F5 !important;
+    filter: drop-shadow(0 4px 0 #3F7DC1);
+}
+
+/* Block text */
+.blocklyText {
+    font-size: 14px;
+    font-weight: 700;
+    fill: #ffffff !important;
+}
+
+/* Icon spacing */
+.blocklySvg image,
+.blocklySvg .blocklyText:first-child {
+    margin-right: 6px;
+}
+
+/* White number pill (Targeting standard Blockly editable fields) */
+.blocklyEditableText>rect {
+    fill: #FFFFFF !important;
+    stroke: none !important;
+    rx: 14px !important;
+    ry: 14px !important;
+    fill-opacity: 1 !important;
+    stroke-width: 0 !important;
+}
+
+.blocklyEditableText:hover>rect {
+    stroke: #ddd !important;
+    stroke-width: 2px !important;
+}
+
+/* FORCE BLACK TEXT for Number Fields */
+.blocklyEditableText>text,
+.blocklyEditableText>text.blocklyText,
+.blocklyNonEditableText>text,
+.blocklyNonEditableText>text.blocklyText,
+g[class*="blocklyEditableText"]>text,
+g[class*="blocklyNonEditableText"]>text {
+    fill: #000000 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    font-family: 'Segoe UI', sans-serif !important;
+    transform: translateY(2px);
+}
+
+/* Ensure background rect is white for both editable and non-editable (flyout) */
+.blocklyEditableText>rect,
+.blocklyNonEditableText>rect {
+    fill: #FFFFFF !important;
+    stroke: none !important;
+    rx: 14px !important;
+    ry: 14px !important;
+    fill-opacity: 1 !important;
+    stroke-width: 0 !important;
+}
+
+/* Remove sharp outlines */
+.blocklyPath {
+    stroke-width: 0 !important;
+}
+
+/* Vertical spacing between blocks */
+.blocklyBlock {
+    margin-bottom: 10px;
+}
